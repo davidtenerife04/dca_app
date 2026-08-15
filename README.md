@@ -1,14 +1,82 @@
-DCA Tracker 📈DCA Tracker es una aplicación de escritorio ligera y moderna desarrollada con Python y PyQt6, diseñada para planificar, registrar y monitorizar estrategias de inversión basadas en Dollar Cost Averaging (DCA).🚀 Características principalesAsistente de configuración paso a paso: Configura la cantidad total a invertir, la duración en meses y la distribución por activo.Cálculo dinámico bidireccional: Ajusta el porcentaje asignado a cada producto o su importe en euros; los valores se recalcularán automáticamente.Gestión por tarjetas mensuales: Visualiza de un vistazo el estado de cada mes (Pendiente vs. Completado) y accede al detalle de cada aportación con un clic.Persistencia aislada (Estándar nativo): La base de datos (dca_data.json) y los recursos gráficos se guardan automáticamente en los directorios reservados del sistema operativo para evitar directorios desordenados o pérdidas de datos al mover el ejecutable.Personalización visual (Temas): Incluye 5 paletas de color con interfaz estilizada (Navy Azul, Gris Pizarra, Ciruela, Bosque y Modo Claro).Diálogo de incidencias: Registra aclaraciones o imprevistos de mercado tanto a nivel mensual como de forma global.Exportación de datos: Exporta el historial completo de tu plan a formato CSV con un solo clic.🛠️ Requisitos e InstalaciónRequisitos previosPython 3.10 o superior.1. Clonar el repositorioBashgit clone https://github.com/tu-usuario/dca-tracker.git
-cd dca-tracker
-2. Crear y activar un entorno virtual (Opcional pero recomendado)Bash# En Linux / macOS
-python3 -m venv venv
-source venv/bin/activate
+# DCA Tracker 📈
 
-# En Windows
-python -m venv venv
-venv\Scripts\activate
-3. Instalar dependenciasBashpip install PyQt6
-4. Ejecutar la aplicaciónBashpython main.py
-📂 Dónde se guardan tus datosPara mantener limpia la carpeta del programa y proteger tus datos de borrados accidentales, la app detecta automáticamente tu sistema operativo y utiliza las rutas estándar del sistema:Sistema OperativoRuta del directorio de datosLinux / BSD~/.local/share/dca_tracker/WindowsC:\Users\<Usuario>\AppData\Roaming\DCATracker\macOS~/Library/Application Support/DCATracker/📦 Compilar a ejecutable binarioSi deseas empaquetar la aplicación en un archivo ejecutable único (.exe en Windows o binario autónomo en Linux/macOS), puedes usar PyInstaller:Bashpip install pyinstaller
+> **DCA Tracker** es una aplicación de escritorio ligera y moderna desarrollada en **Python** y **PyQt6**, diseñada para planificar, registrar y monitorizar estrategias de inversión basadas en *Dollar Cost Averaging* (DCA).
+
+---
+
+## ✨ Funcionalidades Principales
+
+* **Asistente de configuración guiado:** Define el capital total a invertir, la duración del plan en meses y la distribución entre tus activos.
+* **Cálculo dinámico bidireccional:** Ajusta el porcentaje o el importe en euros de cada producto; los valores se recalculan en tiempo real.
+* **Panel de control por tarjetas:** Visualización clara de los meses pendientes y completados con barra de progreso del capital invertido.
+* **Persistencia aislada nativa:** Guarda la base de datos (`dca_data.json`) en directorios de usuario del sistema operativo para evitar pérdida de datos si se mueve el ejecutable.
+* **Personalización visual:** Incluye 5 temas de interfaz (*Navy Azul, Gris Pizarra, Ciruela, Bosque y Modo Claro*).
+* **Gestión de incidencias:** Módulo para añadir notas e imprevistos tanto por mes como a nivel global.
+* **Exportación CSV:** Exportación limpia de todo el registro de aportaciones a hojas de cálculo.
+
+---
+
+## 🛠️ Requisitos e Instalación
+
+### Requisitos
+* **Python 3.10** o superior.
+
+### Pasos de instalación
+
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/tu-usuario/dca-tracker.git](https://github.com/tu-usuario/dca-tracker.git)
+   cd dca-tracker
+   ```
+
+2. **Crear y activar entorno virtual:**
+   ```bash
+   # Linux / macOS
+   python3 -m venv venv
+   source venv/bin/activate
+
+   # Windows
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+3. **Instalar dependencias:**
+   ```bash
+   pip install PyQt6
+   ```
+
+4. **Iniciar la aplicación:**
+   ```bash
+   python main.py
+   ```
+
+---
+
+## 💾 Ubicación de la Base de Datos
+
+La aplicación detecta el sistema operativo y guarda la información en la ruta nativa correspondiente:
+
+| Sistema Operativo | Ruta de Almacenamiento |
+| :--- | :--- |
+| **Linux / BSD** | `~/.local/share/dca_tracker/` |
+| **Windows** | `%APPDATA%\DCATracker\` |
+| **macOS** | `~/Library/Application Support/DCATracker/` |
+
+---
+
+## 📦 Compilar a Ejecutable Nivel Producción
+
+Para empaquetar la aplicación en un archivo ejecutable único (`.exe` o binario ejecutable) mediante **PyInstaller**:
+
+```bash
+pip install pyinstaller
 pyinstaller --onefile --noconsole main.py
-El ejecutable generado se encontrará en la carpeta dist/. Al usar la persistencia nativa del sistema, el ejecutable puede moverse a cualquier ubicación (Escritorio, USB, etc.) sin perder la base de datos ni los gráficos.📄 LicenciaEste proyecto se distribuye bajo la licencia MIT. Puedes usarlo, modificarlo y distribuirlo libremente.
+```
+
+El ejecutable generado se guardará en la carpeta `dist/`. Gracias a la persistencia en carpetas del sistema, puedes mover el ejecutable a cualquier ubicación sin perder tus registros.
+
+---
+
+## 📄 Licencia
+
+Este proyecto se distribuye bajo la licencia **MIT**. Consulta el archivo `LICENSE` para más detalles.
